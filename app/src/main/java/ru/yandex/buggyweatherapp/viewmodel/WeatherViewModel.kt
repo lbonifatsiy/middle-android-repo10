@@ -5,9 +5,8 @@ import android.os.Handler
 import android.os.Looper
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import kotlinx.coroutines.CoroutineScope
+import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import ru.yandex.buggyweatherapp.model.Location
 import ru.yandex.buggyweatherapp.model.WeatherData
@@ -31,8 +30,6 @@ class WeatherViewModel : ViewModel() {
     val isLoading = MutableLiveData<Boolean>()
     val error = MutableLiveData<String?>()
     val cityName = MutableLiveData<String?>()
-
-    private val coroutineScope = CoroutineScope(Dispatchers.Main + Job())
 
     private var refreshTimer: Timer? = null
 
@@ -107,7 +104,7 @@ class WeatherViewModel : ViewModel() {
     }
 
     fun loadWeatherIcon(iconCode: String) {
-        coroutineScope.launch {
+        viewModelScope.launch(Dispatchers.IO) {
             val iconUrl = "https://openweathermap.org/img/wn/$iconCode@2x.png"
             ImageLoader.loadImage(iconUrl)
         }
