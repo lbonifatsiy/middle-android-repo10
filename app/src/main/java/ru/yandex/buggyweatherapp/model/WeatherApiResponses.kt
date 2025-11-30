@@ -16,7 +16,7 @@ data class WeatherResponse(
 
 data class Coord(
     val lon: Double,
-    val lat: Double
+    val lat: Double,
 )
 
 data class Weather(
@@ -51,24 +51,4 @@ data class Sys(
 
 data class Precipitation(
     val oneHour: Double?,
-)
-
-data class ForecastItem(
-    val dt: Long,
-    val main: Main,
-    val weather: List<Weather>,
-    val wind: Wind,
-    val dtTxt: String,
-)
-
-data class City(
-    val name: String,
-    val country: String,
-    val sunrise: Long,
-    val sunset: Long,
-)
-
-data class ForecastResponse(
-    val list: List<ForecastItem>,
-    val city: City,
 )
